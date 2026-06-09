@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-TRAVEL | Bản Mô Phỏng Dự Án Khởi Nghiệp (Nhóm 10)</title>
+    <!-- FontAwesome for beautiful icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #005088;
+            --accent: #ff823a;
+            --secondary: #00E5FF;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Top Demo Badge */
+        .demo-badge {
+            background: linear-gradient(90deg, var(--accent), #e06927);
+            color: white;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .btn-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-header:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section Intro */
+        .project-intro {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary);
+        }
+
+        .project-intro h1 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .project-intro p {
+            color: var(--gray);
+        }
+
+        /* Main Dashboard Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards Style */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-title {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        /* Feature 1: AI Form Inputs */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,80,136,0.1);
+        }
+
+        .btn-block {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-block:hover {
+            background-color: #e66a22;
+        }
+
+        /* Feature 2: Simulated Output & Tracker */
+        #loading-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        #output-screen {
+            display: block; /* Shown by default with placeholder */
+        }
+
+        .placeholder-text {
+            color: var(--gray);
+            text-align: center;
+            padding: 60px 0;
+            font-style: italic;
+        }
+
+        /* Itinerary Timeline View */
+        .itinerary-timeline {
+            margin-top: 20px;
+        }
+
+        .day-block {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .day-header {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .activity-item {
+            font-size: 14px;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .activity-item::before {
+            content: '•';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Real-time Budget Tracker Widget */
+        .budget-widget {
+            background: #e0f2fe;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .progress-bar-container {
+            background: #cbd5e1;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            width: 88%; /* Example initial */
+            transition: width 0.5s ease;
+        }
+
+        .budget-status-text {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Hidden Gems Interactive Panel */
+        .gems-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gem-item {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gem-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .gem-name {
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .crowd-indicator {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .crowd-low { background: #d1fae5; color: #065f46; }
+        .crowd-high { background: #fee2e2; color: #991b1b; }
+
+        /* Team Section */
+        .team-section {
+            margin-top: 40px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .team-title {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .team-table th, .team-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .team-table th {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Demo Alert Banner -->
+    <div class="demo-badge">
+        <i class="fa-solid fa-circle-info"></i> BẢN MÔ PHỎNG MOCKUP MINH HỌA - MÔN SÁNG TẠO & KHỞI NGHIỆP (NHÓM 10)
+    </div>
+
+    <!-- Navigation Header Bar -->
+    <header>
+        <a href="#" class="logo"><i class="fa-solid fa-compass"></i> S-<span>TRAVEL</span></a>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Trang Chủ Demo</a></li>
+            <li><a href="#tinh-nang">Chức Năng Chính</a></li>
+            <li><a href="#doi-ngu">Đội Ngũ Dự Án</a></li>
+        </ul>
+        <a href="#" class="btn-header" onclick="alert('Đây là bản mockup minh họa chức năng, hệ thống tài khoản thật đang được phát triển!')">Dùng Thử Bản Thật</a>
+    </header>
+
+    <div class="container">
+        
+        <!-- Project Presentation Context -->
+        <div class="project-intro">
+            <h1>Hệ Thống Du Lịch Thông Minh S-TRAVEL</h1>
+            <p>Giải pháp tối ưu hóa lịch trình bằng AI, kiểm soát ngân sách thời gian thực <strong>0% phát sinh</strong> và phân phối luồng khách đến các điểm đến ẩn giấu (Hidden Gems) tránh quá tải du lịch.</p>
+        </div>
+
+        <!-- Interactive Core Features Area -->
+        <div class="dashboard-grid" id="tinh-nang">
+            
+            <!-- LEFT COLUMN: Input Form Controls (Simulated AI Input) -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                    <span>1. Nhập Yêu Cầu Cho AI Trợ Lý</span>
+                </div>
+                <p style="font-size:14px; color: var(--gray); margin-bottom: 15px;">Thử nhập điểm đến (ví dụ: Đà Lạt hoặc Vũng Tàu) và bấm nút để xem cách hệ thống tự tính toán!</p>
+                
+                <form id="demoPlannerForm" onsubmit="generateDemoItinerary(event)">
+                    <div class="form-group">
+                        <label for="destination">Điểm đến mong muốn</label>
+                        <select id="destination" class="form-control">
+                            <option value="dalat">Đà Lạt (Ví dụ tối ưu nhất)</option>
+                            <option value="vungtau">Vũng Tàu (Ví dụ đi biển ngắn ngày)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Ngân sách giới hạn của bạn (VND)</label>
+                        <input type="number" id="budget" class="form-control" value="2000000" min="1000000" step="500000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="style">Phong cách bạn yêu thích</label>
+                        <select id="style" class="form-control">
+                            <option value="gems">Khám phá địa điểm ẩn giấu (Hidden Gems)</option>
+                            <option value="food">Phá đảo ẩm thực bản địa</option>
+                            <option value="chill">Nghỉ dưỡng & Chữa lành</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="days">Số ngày di chuyển</label>
+                        <input type="number" id="days" class="form-control" value="3" readonly style="background-color: #e2e8f0; cursor: not-allowed;">
+                        <small style="color: var(--gray); font-size: 11px;">*Bản demo cố định mẫu dữ liệu lịch trình 3 ngày.</small>
+                    </div>
+
+                    <button type="submit" class="btn-block">
+                        <i class="fa-solid fa-bolt"></i> Kích Hoạt AI Lập Lịch Trình
+                    </button>
+                </form>
+            </div>
+
+            <!-- RIGHT COLUMN: Output Dashboard & Tracker Charts -->
+            <div class="card">
+                <div class="card-title">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--secondary);"></i>
+                    <span>2. Kết Quả Xử Lý & Kiểm Soát Giá</span>
+                </div>
+
+                <!-- Simulation States -->
+                <div id="loading-screen">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <p>AI đang quét giá dịch vụ khách sạn & quán ăn thực tế...</p>
+                    <p style="font-size:12px; color: var(--gray);">Đang áp dụng thuật toán tối ưu ngân sách tránh phát sinh.</p>
+                </div>
+
+                <div id="output-screen">
+                    <!-- Real-time Budget Progress Bar Widget -->
+                    <div class="budget-widget">
+                        <div class="budget-header">
+                            <span>Tổng Chi Phí Dự Tính Của Lịch Trình:</span>
+                            <span id="txt-widget-cost">1,850,000đ</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="widget-bar" style="width: 92.5%;"></div>
+                        </div>
+                        <div class="budget-header" style="font-size: 12px; margin-bottom: 0; font-weight: normal;">
+                            <span id="txt-widget-limit">Ngân sách hạn mức: 2,000,000đ</span>
+                            <span style="color: var(--success); font-weight: bold;" id="txt-widget-status">An Toàn (-150,000đ)</span>
+                        </div>
+                        <div class="budget-status-text" style="margin-top: 10px; color: #0369a1;">
+                            <i class="fa-solid fa-shield-halved"></i> Thuật toán S-Travel đảm bảo: 0% phát sinh ngoài dự kiến!
+                        </div>
+                    </div>
+
+                    <!-- Interactive Itinerary View Area -->
+                    <div class="itinerary-timeline" id="itinerary-content">
+                        <!-- Default placeholder or generated items go here -->
+                        <div class="day-block">
+                            <div class="day-header">
+                                <span>Ngày 1: Khám Phá Góc Khuất Đà Lạt</span>
+                                <span style="font-size: 13px; color: var(--gray);">Chi phí: 550,000đ</span>
+                            </div>
+                            <div class="activity-item">Sáng: Trải nghiệm Cafe Đồi Mây ngắm bình minh bình yên (Vé + nước: 70k)</div>
+                            <div class="activity-item">Trưa: Thưởng thức Cơm lam gà nướng quán gốc bản địa Túy Tửu Lầu (180k)</div>
+                            <div class="activity-item">Chiều: Check-in rừng thông trong đại học Đà Lạt, vắng vẻ không chen chúc (0k)</div>
+                            <div class="activity-item">Tối: Lẩu gà lá é Tao Ngộ chuẩn vị giá gốc bình dân (100k)</div>
+                            <div class="activity-item">Lưu trú: Homestay ngoại ô yên tĩnh phòng riêng (200k/đêm)</div>
+                        </div>
+
+                        <div class="day-block">
+                            <div class="day-header">
+                                <span>Ngày 2: Chữa Lành Tại Thác Nước Bí Mật</span>
+                                <span style="font-size: 13px; color: var(--gray);">Chi phí: 620,000đ</span>
+                            </div>
+                            <div class="activity-item">Sáng: Ăn mì Quảng dùng nước cốt Atiso độc lạ đầu dốc (40k)</div>
+                            <div class="activity-item">Trưa: Khám phá Thác Hang Cọp - điểm đến hoang sơ giảm áp lực cho Thác Datanla (50k)</div>
+                            <div class="activity-item">Chiều: Trekking nhẹ nhàng ngắm hoàng hôn đồi Đa Phú (0k)</div>
+                            <div class="activity-item">Tối: Tiệc BBQ nướng ngói sưởi ấm đêm lạnh vùng cao (200k)</div>
+                            <div class="activity-item">Lưu trú: Homestay ngoại ô yên tĩnh phòng riêng (200k/đêm)</div>
+                        </div>
+
+                        <div class="day-block">
+                            <div class="day-header">
+                                <span>Ngày 3: Lưu Luyến Hương Vị Phố Núi</span>
+                                <span style="font-size: 13px; color: var(--gray);">Chi phí: 380,000đ</span>
+                            </div>
+                            <div class="activity-item">Sáng: Bánh mì xíu mại chén vỉa hè chuẩn gu người bản xứ (30k)</div>
+                            <div class="activity-item">Trưa: Mua quà đặc sản tại lò mứt truyền thống uy tín, giá niêm yết không chặt chém (150k)</div>
+                            <div class="activity-item">Chiều: Nhâm nhi ly sữa đậu nành nóng ngắm bờ hồ Xuân Hương tĩnh lặng (30k)</div>
+                            <div class="activity-item">Di chuyển: Vé xe giường nằm khứ hồi phân bổ theo chặng gói tiết kiệm (170k)</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Hidden Gems Micro-Interaction -->
+        <div class="card" style="margin-top: 30px;">
+            <div class="card-title">
+                <i class="fa-solid fa-map-pin" style="color: var(--accent);"></i>
+                <span>3. Tính Năng Giảm Tải Điểm Đến (Điều Phối Khách Du Lịch)</span>
+            </div>
+            <p style="font-size: 14px; color: var(--gray);">Hệ thống S-Travel sẽ tự động gợi ý điểm đến thay thế có trải nghiệm tương tự nhưng vắng khách hơn để bảo vệ môi trường và tăng trải nghiệm cá nhân. <strong>Bấm vào từng điểm dưới đây để xem minh họa điều phối:</strong></p>
+            
+            <div class="gems-grid">
+                <div class="gem-item" onclick="selectGem('Datanla', 'Thác Hang Cọp / Thác Bảo Đại', '15%', 'Hệ thống sẽ hướng khách thích hoang sơ sang đây để giảm 30% tải cho Thác Datanla đang ùn tắc!')">
+                    <div class="gem-name">Thác Nước Trung Tâm Đang Quá Tải (Datanla)</div>
+                    <div class="crowd-indicator crowd-high">Độ đông đúc: 90% (Kẹt xe)</div>
+                </div>
+                <div class="gem-item" onclick="selectGem('Chợ Đêm', 'Phiên Chợ Nông Sản Đêm Ngoại Ô', '20%', 'Trải nghiệm văn hóa nông nghiệp mộc mạc, tránh chen lấn xô đẩy tại lõi trung tâm thành phố.')">
+                    <div class="gem-name">Chợ Đêm Đà Lạt</div>
+                    <div class="crowd-indicator crowd-high">Độ đông đúc: 95% (Đông nghẹt)</div>
+                </div>
+            </div>
+            
+            <div id="gem-detail-box" style="margin-top: 15px; padding: 15px; background-color: #f0fdf4; border-radius: 8px; border: 1px dashed var(--success); display: none;">
+                <h4 style="color: var(--primary);" id="gem-suggest-title">Đề xuất điểm ẩn giấu thay thế: </h4>
+                <p style="font-size: 14px; margin-top: 5px;" id="gem-suggest-desc"></p>
+            </div>
+        </div>
+
+        <!-- Project Team Profile (Customized for Nhóm 10) -->
+        <div class="team-section" id="doi-ngu">
+            <div class="team-title"><i class="fa-solid fa-users-gear"></i> Thông Tin Đội Ngũ Thực Hiện Dự Án - Nhóm 10</div>
+            <table class="team-table">
+                <thead>
+                    <tr>
+                        <th>Họ và Tên Thành Viên</th>
+                        <th>Mã Số Sinh Viên</th>
+                        <th>Họ và Tên Thành Viên</th>
+                        <th>Mã Số Sinh Viên</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Lê Thị Bảo Trâm</strong></td>
+                        <td>25160037</td>
+                        <td><strong>Phùng Minh Khang</strong></td>
+                        <td>25160078</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hoàng Hải Đăng</strong></td>
+                        <td>25160004</td>
+                        <td><strong>Mai Chấn Hiệp</strong></td>
+                        <td>25160014</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trang Ngọc Lam</strong></td>
+                        <td>25160021</td>
+                        <td><strong>Lê Ngọc Hậu</strong></td>
+                        <td>25160072</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ngụy Quyết Định</strong></td>
+                        <td>25160007</td>
+                        <td><strong>Trương Phước Trọng</strong></td>
+                        <td>25160044</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Dự án Khởi nghiệp S-TRAVEL - Nhóm 10. Tất cả quyền lợi phục vụ báo cáo học tập môn học.</p>
+    </footer>
+
+    <!-- Interactive Logic Script for Demo functions -->
+    <script>
+        // Data Store for mockup demonstration
+        const mockData = {
+            dalat: {
+                cost: 1850000,
+                daysData: [
+                    {
+                        title: "Ngày 1: Khám Phá Góc Khuất Đà Lạt",
+                        cost: "550,000đ",
+                        items: [
+                            "Sáng: Trải nghiệm Cafe Đồi Mây ngắm bình minh bình yên (Vé + nước: 70k)",
+                            "Trưa: Thưởng thức Cơm lam gà nướng quán gốc bản địa Túy Tửu Lầu (180k)",
+                            "Chiều: Check-in rừng thông trong đại học Đà Lạt, vắng vẻ không chen chúc (0k)",
+                            "Tối: Lẩu gà lá é Tao Ngộ chuẩn vị giá gốc bình dân (100k)",
+                            "Lưu trú: Homestay ngoại ô yên tĩnh phòng riêng (200k/đêm)"
+                        ]
+                    },
+                    {
+                        title: "Ngày 2: Chữa Lành Tại Thác Nước Bí Mật",
+                        cost: "620,000đ",
+                        items: [
+                            "Sáng: Ăn mì Quảng dùng nước cốt Atiso độc lạ đầu dốc (40k)",
+                            "Trưa: Khám phá Thác Hang Cọp - điểm đến hoang sơ giảm áp lực cho Thác Datanla (50k)",
+                            "Chiều: Trekking nhẹ nhàng ngắm hoàng hôn đồi Đa Phú (0k)",
+                            "Tối: Tiệc BBQ nướng ngói sưởi ấm đêm lạnh vùng cao (200k)",
+                            "Lưu trú: Homestay ngoại ô yên tĩnh phòng riêng (200k/đêm)"
+                        ]
+                    },
+                    {
+                        title: "Ngày 3: Lưu Luyến Hương Vị Phố Núi",
+                        cost: "380,000đ",
+                        items: [
+                            "Sáng: Bánh mì xíu mại chén vỉa hè chuẩn gu người bản xứ (30k)",
+                            "Trưa: Mua quà đặc sản tại lò mứt truyền thống uy tín, giá niêm yết không chặt chém (150k)",
+                            "Chiều: Nhâm nhi ly sữa đậu nành nóng ngắm bờ hồ Xuân Hương tĩnh lặng (30k)",
+                            "Di chuyển: Vé xe giường nằm khứ hồi phân bổ theo chặng gói tiết kiệm (170k)"
+                        ]
+                    }
+                ]
+            },
+            vungtau: {
+                cost: 1420000,
+                daysData: [
+                    {
+                        title: "Ngày 1: Biển Vũng Tàu Không Chen Chúc",
+                        cost: "600,000đ",
+                        items: [
+                            "Sáng: Di chuyển xe khách Thành Bưởi/Hoa Mai gói deal nhóm ưu đãi (120k)",
+                            "Trưa: Ăn lẩu cá đuối tại hẻm nhỏ dân bản địa hay ăn, giá rẻ hơn mặt đường 40% (130k)",
+                            "Chiều: Tắm biển và dạo chơi tại Bãi Đầm Trầu góc vắng ngắm hoàng hôn (0k)",
+                            "Tối: Hải sản bình dân tại chợ đêm Đô Lương tự chọn cân ký minh bạch (200k)",
+                            "Lưu trú: Nhà nghỉ dạng phòng dorm tập thể vô cùng sạch sẽ (150k/đêm)"
+                        ]
+                    },
+                    {
+                        title: "Ngày 2: Khám Phá Kiến Trúc Cổ Kính",
+                        cost: "500,000đ",
+                        items: [
+                            "Sáng: Ăn bánh khọt cô Ba Vũng Tàu đặt trước giảm 10% qua app S-Travel (50k)",
+                            "Trưa: Tham quan Ngọn Hải Đăng góc chụp ảnh bao trọn thành phố (30k gửi xe + nước)",
+                            "Chiều: Khám phá Mũi Nghinh Phong lộng gió lãng mạn (0k)",
+                            "Tối: Thưởng thức Kem bơ hẻm hot và dạo mát ngắm tàu biển chạy đêm (70k)",
+                            "Lưu trú: Nhà nghỉ dạng phòng dorm tập thể vô cùng sạch sẽ (150k/đêm)"
+                        ]
+                    },
+                    {
+                        title: "Ngày 3: Check-in Đồi Con Heo Hoang Sơ",
+                        cost: "320,000đ",
+                        items: [
+                            "Sáng: Ăn bún hải sản bề bề ngọt lịm (40k)",
+                            "Trưa: Khám phá nét hoang sơ Đồi Con Heo ngắm toàn cảnh Bãi Sau (0k)",
+                            "Chiều: Thưởng thức cà phê view biển bọt sóng cực chill giá nội bộ (60k)",
+                            "Chiều muộn: Lên xe khách quay trở lại thành phố kết thúc hành trình (120k)"
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // JS Logic for processing user's selection and updating elements dynamically
+        function generateDemoItinerary(event) {
+            event.preventDefault();
+            
+            const dest = document.getElementById('destination').value;
+            const userBudget = parseFloat(document.getElementById('budget').value);
+            
+            // Switch screen state to loading
+            document.getElementById('output-screen').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'block';
+            
+            setTimeout(() => {
+                // Return screen state to display results
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('output-screen').style.display = 'block';
+                
+                const data = mockData[dest];
+                
+                // Formulate cost calculation ratio text
+                document.getElementById('txt-widget-cost').innerText = data.cost.toLocaleString('vi-VN') + 'đ';
+                document.getElementById('txt-widget-limit').innerText = 'Ngân sách hạn mức: ' + userBudget.toLocaleString('vi-VN') + 'đ';
+                
+                // Dynamically modify tracking chart bar fill width
+                let ratio = (data.cost / userBudget) * 100;
+                if(ratio > 100) ratio = 100; // clamp
+                document.getElementById('widget-bar').style.width = ratio + '%';
+                
+                // Display comparison indicators text
+                const diff = userBudget - data.cost;
+                const statusText = document.getElementById('txt-widget-status');
+                if (diff >= 0) {
+                    statusText.innerText = 'An Toàn (-' + diff.toLocaleString('vi-VN') + 'đ)';
+                    statusText.style.color = 'var(--success)';
+                } else {
+                    statusText.innerText = 'Vượt Hạn Mức (+' + Math.abs(diff).toLocaleString('vi-VN') + 'đ)';
+                    statusText.style.color = 'red';
+                }
+                
+                // Refresh HTML timeline content lists block
+                let itineraryHTML = '';
+                data.daysData.forEach(day => {
+                    itineraryHTML += `
+                        <div class="day-block">
+                            <div class="day-header">
+                                <span>${day.title}</span>
+                                <span style="font-size: 13px; color: var(--gray);">Chi phí: ${day.cost}</span>
+                            </div>
+                    `;
+                    day.items.forEach(item => {
+                        itineraryHTML += <div class="activity-item">${item}</div>;
+                    });
+                    itineraryHTML += </div>;
+                });
+                
+                document.getElementById('itinerary-content').innerHTML = itineraryHTML;
+                
+            }, 1200); // 1.2s realistic loading transition response mock
+        }
+
+        // JS Logic for Hidden Gems recommendation selector click event
+        function selectGem(originName, suggestName, density, message) {
+            const box = document.getElementById('gem-detail-box');
+            box.style.display = 'block';
+            document.getElementById('gem-suggest-title').innerHTML = <i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Thuật toán S-Travel tự động chuyển hướng khỏi ${originName}:;
+            document.getElementById('gem-suggest-desc').innerHTML = Gợi ý đến ngay <strong>${suggestName}</strong> (Mật độ khách lúc này chỉ khoảng ${density}). <br><em style="font-size: 13px; color: var(--gray);">${message}</em>;
+        }
+    </script>
+</body>
+</html>
